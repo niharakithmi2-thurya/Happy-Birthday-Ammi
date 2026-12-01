@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To My Queen — Happy Birthday, Ammi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #030d21;
+      --bg-mid: #0b2559;
+      --sapphire: #2563eb;
+      --moonlight: #bae6fd;
+      --silver-mist: #e0f2fe;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-dark: #0a2042;
+      --text-muted: #466182;
+      --royal: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+      background: radial-gradient(circle at top, #1d4ed8 0%, var(--bg-mid) 54%, var(--bg-deep) 100%);
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-dot {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50%;
+      background: rgba(186, 230, 253, 0.34);
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(-108vh) scale(1.15); opacity: 0; }
+    }
+
+    .phone-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      min-height: 720px;
+      background: linear-gradient(180deg, #cfe8ff 0%, #eff8ff 46%, #bae6fd 100%);
+      border-radius: 34px;
+      padding: 24px 18px 26px;
+      box-shadow: 0 28px 75px rgba(2, 10, 26, 0.72), 0 0 0 1px rgba(224, 242, 254, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: background 0.5s ease;
+    }
+
+    .phone-frame.finale-mode {
+      background: radial-gradient(circle at top, #1e40af 0%, #0a1b42 58%, #030a1a 100%);
+      color: #ffffff;
+    }
+
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      animation: fadeSlide 0.45s ease both;
+      position: relative;
+      z-index: 2;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .btn {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      color: #ffffff;
+      border: 1px solid rgba(224, 242, 254, 0.35);
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.48);
+    }
+
+    /* Screen 1: Loading */
+    .queen-ring {
+      width: 114px;
+      height: 114px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 3px solid rgba(37, 99, 235, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      box-shadow: 0 14px 32px rgba(29, 78, 216, 0.25);
+      animation: pulse 1.6s infinite ease-in-out;
+      margin-bottom: 20px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      max-width: 280px;
+      height: 10px;
+      background: rgba(147, 197, 253, 0.45);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #1d4ed8);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .percent-text {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--royal);
+    }
+
+    /* Screen 2: December 06 Card */
+    .date-card {
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 20px 16px;
+      box-shadow: 0 14px 34px rgba(10, 32, 66, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.75);
+    }
+
+    .badge-pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin: 14px 0;
+      font-size: 0.8rem;
+    }
+
+    .day-cell {
+      padding: 7px 0;
+      border-radius: 10px;
+      color: var(--text-muted);
+    }
+
+    .day-cell.dec-six {
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.4);
+      transform: scale(1.06);
+    }
+
+    .special-note {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* Screen 3: Envelope Letter */
+    .envelope-box {
+      width: 245px;
+      height: 158px;
+      background: linear-gradient(135deg, #0284c7, #1e3a8a);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 16px 34px rgba(29, 78, 216, 0.35);
+      transition: transform 0.25s ease;
+      margin: 12px 0;
+      padding: 16px;
+      border: 1px solid rgba(224, 242, 254, 0.45);
+    }
+
+    .envelope-box:hover {
+      transform: scale(1.03);
+    }
+
+    .seal {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #f0f9ff;
+      color: #1d4ed8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .letter-paper {
+      display: none;
+      width: 100%;
+      max-height: 430px;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 20px 18px;
+      text-align: left;
+      box-shadow: 0 14px 34px rgba(10, 32, 66, 0.15);
+      border: 1px solid #bae6fd;
+      line-height: 1.78;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .letter-paper.open {
+      display: block;
+      animation: fadeSlide 0.45s ease both;
+    }
+
+    .letter-paper p {
+      margin-bottom: 12px;
+    }
+
+    .letter-queen {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin-bottom: 10px !important;
+    }
+
+    .letter-en-highlight {
+      background: #f0f9ff;
+      border-left: 3px solid #0284c7;
+      padding: 10px 12px;
+      border-radius: 0 12px 12px 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      color: #1e3a8a;
+      margin-top: 12px !important;
+    }
+
+    /* Screen 4: Pop Balloons */
+    .balloons-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .balloon-btn {
+      background: #ffffff;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 16px;
+      padding: 12px 10px;
+      cursor: pointer;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.12);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .balloon-btn .balloon-icon {
+      font-size: 1.75rem;
+      transition: transform 0.2s ease;
+    }
+
+    .balloon-btn:hover .balloon-icon {
+      transform: scale(1.12);
+    }
+
+    .balloon-btn.popped {
+      background: #f0f9ff;
+      border-color: #0284c7;
+    }
+
+    .balloon-btn .wish-text {
+      display: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #0a2042;
+      line-height: 1.45;
+    }
+
+    .balloon-btn.popped .balloon-icon,
+    .balloon-btn.popped .tap-label {
+      display: none;
+    }
+
+    .balloon-btn.popped .wish-text {
+      display: block;
+    }
+
+    .tap-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Screen 5: Touch to Spawn Hearts */
+    .heart-touch-pad {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      height: 300px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, #0b2559 0%, #173a7a 55%, #091b42 100%);
+      border: 1.5px solid rgba(186, 230, 253, 0.65);
+      box-shadow: inset 0 0 36px rgba(125, 211, 252, 0.22), 0 12px 28px rgba(10, 32, 66, 0.22);
+      overflow: hidden;
+      touch-action: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pad-hint {
+      pointer-events: none;
+      color: rgba(224, 242, 254, 0.82);
+      font-size: 0.88rem;
+      padding: 0 20px;
+      line-height: 1.5;
+      transition: opacity 0.35s ease;
+    }
+
+    .pad-hint.faded {
+      opacity: 0.35;
+    }
+
+    .spawned-heart {
+      position: absolute;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.4);
+      animation: popFloat 1.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      filter: drop-shadow(0 4px 10px rgba(255, 255, 255, 0.35));
+      user-select: none;
+    }
+
+    @keyframes popFloat {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.35) rotate(-10deg);
+      }
+      22% {
+        opacity: 1;
+        transform: translate(-50%, -62%) scale(1.12) rotate(6deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--drift-x, 0px)), calc(-50% - 95px)) scale(0.85) rotate(14deg);
+      }
+    }
+
+    /* Screen 6: Finale */
+    .finale-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #e0f2fe;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .finale-box {
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.16) 0%, rgba(29, 78, 216, 0.22) 100%);
+      border: 1.5px solid rgba(186, 230, 253, 0.48);
+      border-radius: 22px;
+      padding: 16px 15px;
+      max-width: 375px;
+      max-height: 440px;
+      overflow-y: auto;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 14px 32px rgba(2, 10, 26, 0.55), inset 0 0 24px rgba(125, 211, 252, 0.12);
+      text-align: left;
+    }
+
+    .finale-sub {
+      color: #f0f9ff;
+      font-size: 0.85rem;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .finale-blessing {
+      color: #7dd3fc;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      padding-top: 8px;
+      border-top: 1px solid rgba(186, 230, 253, 0.25);
+      line-height: 1.35;
+    }
+
+    .fireworks-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .step-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.28);
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: #0284c7;
+    }
+
+    .finale-mode .dot {
+      background: rgba(186, 230, 253, 0.3);
+    }
+
+    .finale-mode .dot.active {
+      background: #bae6fd;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <div class="phone-frame" id="phoneFrame">
+    <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
+
+    <!-- Screen 1: Loading -->
+    <section class="screen active" id="screen-1">
+      <div class="queen-ring">👑💙</div>
+      <h2>For My Queen, Ammi</h2>
+      <p class="subtitle">Crafting a sapphire and moonlight birthday surprise filled with warmth...</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="percent-text" id="percentText">0%</div>
+      <p class="subtitle" style="margin-top: 12px; font-size: 0.82rem;">December 06 • Sapphire &amp; Moonlight Blessings ✨</p>
+    </section>
+
+    <!-- Screen 2: December 06 -->
+    <section class="screen" id="screen-2">
+      <div class="date-card">
+        <span class="badge-pill">December 06 .Today an Angle Come Into This World</span>
+        <h2>Love You So Much Sudu Ammi...</h2>
+        <p class="subtitle" style="margin-bottom: 10px;">
+          The day light became softer and the world gained a quiet, silver-blue glow.
+        </p>
+
+        <div class="mini-grid">
+          <div class="day-cell">S</div><div class="day-cell">M</div><div class="day-cell">T</div>
+          <div class="day-cell">W</div><div class="day-cell">T</div><div class="day-cell">F</div><div class="day-cell">S</div>
+          <div class="day-cell">1</div><div class="day-cell">2</div><div class="day-cell">3</div>
+          <div class="day-cell">4</div><div class="day-cell">5</div>
+          <div class="day-cell dec-six">06</div>
+          <div class="day-cell">7</div>
+          <div class="day-cell">8</div><div class="day-cell">9</div><div class="day-cell">10</div>
+          <div class="day-cell">11</div><div class="day-cell">12</div><div class="day-cell">13</div><div class="day-cell">14</div>
+        </div>
+
+        <p class="special-note">
+          December 06 — Forever a milestone of love, kindness, and comfort. 💙
+        </p>
+      </div>
+      <button class="btn" onclick="goToScreen(3)">Next →</button>
+    </section>
+
+    <!-- Screen 3: Letter -->
+    <section class="screen" id="screen-3">
+      <h2>A Note From the Heart</h2>
+      <p class="subtitle">Tap the envelope to open</p>
+
+      <div class="envelope-box" id="envelopeBox" onclick="openLetter()">
+        <div class="seal">💙</div>
+        <div style="font-weight: 600; font-size: 0.95rem;">To My Queen... ❤️😘</div>
+        <div style="font-size: 0.78rem; opacity: 0.88; margin-top: 4px;">Tap to open</div>
+      </div>
+
+      <div class="letter-paper" id="letterPaper">
+        <p class="letter-queen">To My Queen... ❤️😘</p>
+
+        <p>
+          අහස තරම් උසයි කියන්න බැරි වුණත්, මුහුද තරම් ගැඹුරුයි කියන්න බැරි වුණත්, මේ හිතේ ඔයා වෙනුවෙන් තියෙන ආදරය වචනවලින් මනින්න නම් බැහැ අම්මේ...
+        </p>
+
+        <p>
+          මගේ පුංචි හිනාවක පිටුපස හැමදාමත් හිටියේ ඔයායි... මගේ නිහඬ කඳුළක් පවා වචන නැතුවම තේරුම් ගත්තේ ඔයායි...
+        </p>
+
+        <p>
+          ලෝකයම මට අහිමි වුණත්, ඔයාගේ ආදරය මට තිබුණොත් ඇති... මොකද මගේ හිතට සැනසීම දැනෙන ලස්සනම තැන ඔයාගේ ළඟයි අම්මේ...
+        </p>
+
+        <p>
+          කාලය ගෙවිලා මම ලොකු වුණත්, ඔයාගේ තුරුළේ පුංචි දරුවෙක් වෙන්න මට හැමදාමත් ආසයි... ඔයාගේ හිනාව දිහා බලාගෙන මුළු ලෝකයම අමතක කරන්න මට පුළුවන්...
+        </p>
+
+        <p>
+          මට තවත් ආත්ම දහසක් ලැබුණත්, ඒ හැම ආත්මයකම මගේ අම්මා වෙන්න මම තෝරාගන්නේ ඔයාවමයි... මොකද මගේ ජීවිතයට ලැබුණු වටිනාම තෑග්ග ඔයායි අම්මේ...
+        </p>
+
+        <p>
+          අද ඔයාගේ උපන්දිනය... මගේ ජීවිතේට ආදරය කියන වචනයේ ලස්සනම අර්ථය අරගෙන ආපු මගේ සුදු අම්මිගේ ලස්සනම දවස... මං හරි ආදරෙයී අම්මේ... ❤️
+        </p>
+
+        <p>
+          මගේ ජීවිතේ හැමදාමත් ලස්සනට තියෙන ඒ ආදරණීය හිනාව කවදාවත් මැකී නොයන්න... ඔයාගේ හිතේ තියෙන හැම පුංචි බලාපොරොත්තුවක්ම ලස්සනට ඉටු වෙන්න...
+        </p>
+
+        <p>
+          මට මේ ලෝකයෙන් කොච්චර දේවල් ලැබුණත්, ඒ හැමදේකටම වඩා වටින්නේ මට ඔයාව ලැබුණු එකයි අම්මේ...
+        </p>
+
+        <p>
+          මගේ මුළු ලෝකයමත්, මගේ ජීවිතයේ වටිනාම ආදරයත් ඔයායි... අවසාන හුස්ම තෙක් මගේ හදවතේ ඔයාට තියෙන ඒ ආදරය කවදාවත් වෙනස් වෙන්නේ නැහැ... 🥺❤️
+        </p>
+
+        <p class="letter-en-highlight">
+          Happy Birthday, My Beautiful Angel... 🎂❤️🥰<br>
+          Love you so much, my sweetest Mom. You are my forever love! ♥️😘
+        </p>
+
+        <button class="btn" style="width: 100%;" onclick="goToScreen(4)">Continue →</button>
+      </div>
+    </section>
+
+    <!-- Screen 4: Pop Balloons -->
+    <section class="screen" id="screen-4">
+      <h2>Birthday Wishes For Ammi</h2>
+      <p class="subtitle">Pop each blue balloon to unwrap a blessing</p>
+
+      <div class="balloons-grid" id="balloonsGrid">
+        <button class="balloon-btn" onclick="popBalloon(this)">
+          <span class="balloon-icon">🎈</span>
+          <span class="tap-label">Tap to pop</span>
+          <span class="wish-text">May your gentle smile always light up every room you enter. 💙</span>
+        </button>
+        <button class="balloon-btn" onclick="popBalloon(this)">
+          <span class="balloon-icon">🎈</span>
+          <span class="tap-label">Tap to pop</span>
+          <span class="wish-text">Wishing you vibrant health, deep peace, and calm mornings. ✨</span>
+        </button>
+        <button class="balloon-btn" onclick="popBalloon(this)">
+          <span class="balloon-icon">🎈</span>
+          <span class="tap-label">Tap to pop</span>
+          <span class="wish-text">May every quiet hope in your heart bloom effortlessly. 🌟</span>
+        </button>
+        <button class="balloon-btn" onclick="popBalloon(this)">
+          <span class="balloon-icon">🎈</span>
+          <span class="tap-label">Tap to pop</span>
+          <span class="wish-text">May all the warmth you give return to you in abundance. 🩵</span>
+        </button>
+        <button class="balloon-btn" onclick="popBalloon(this)">
+          <span class="balloon-icon">🎈</span>
+          <span class="tap-label">Tap to pop</span>
+          <span class="wish-text">Here is to softer days, sweeter laughter, and steady joy. 💙</span>
+        </button>
+        <button class="balloon-btn" onclick="popBalloon(this)">
+          <span class="balloon-icon">🎈</span>
+          <span class="tap-label">Tap to pop</span>
+          <span class="wish-text">Today and always, you are deeply cherished beyond words. ✨</span>
+        </button>
+      </div>
+
+      <button class="btn" onclick="goToScreen(5)">Next →</button>
+    </section>
+
+    <!-- Screen 5: Touch to Spawn Hearts -->
+    <section class="screen" id="screen-5">
+      <h2>Hearts For My Queen</h2>
+      <p class="subtitle">Touch or tap anywhere inside the box to make hearts appear</p>
+
+      <div class="heart-touch-pad" id="heartTouchPad">
+        <div class="pad-hint" id="padHint">Tap or slide your finger here ❤️🩷💙</div>
+      </div>
+
+      <button class="btn" onclick="goToScreen(6)">Final Surprise →</button>
+    </section>
+
+    <!-- Screen 6: Finale -->
+    <section class="screen" id="screen-6">
+      <div class="finale-heading">To My Forever Angel, My Ammi... 👑❤️</div>
+
+      <div class="finale-box">
+        <p class="finale-sub">
+          Of all the beautiful things life has given me, you will always be my favourite. You are not just a part of my story; you are the most beautiful reason my story exists. No matter how far life takes me, my heart will always find its way back to you. You are my Queen, my greatest blessing, my endless source of love, and my forever comfort. If I had a thousand wishes, I would still wish for a lifetime with you as my mother. Thank you for filling my world with warmth, love, and light. I may never find enough words to describe how precious you are to me, but one thing will always remain true: you are my forever angel, and I will love you beyond words, in every moment and every lifetime.
+        </p>
+        <div class="finale-blessing">
+          Happy Birthday, My Beautiful Angel! 🎂🦋💙
+        </div>
+      </div>
+
+      <button class="btn" style="background: linear-gradient(135deg, #38bdf8, #2563eb);" onclick="replayAll()">
+        Replay Surprise ↻
+      </button>
+    </section>
+
+    <div class="step-dots" id="stepDots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+
+  <script>
+    const bgParticles = document.getElementById('bgParticles');
+    for (let i = 0; i < 22; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'bg-dot';
+      const size = 6 + Math.random() * 10;
+      dot.style.width = size + 'px';
+      dot.style.height = size + 'px';
+      dot.style.left = Math.random() * 100 + 'vw';
+      dot.style.animationDuration = (7 + Math.random() * 7) + 's';
+      dot.style.animationDelay = (-Math.random() * 10) + 's';
+      bgParticles.appendChild(dot);
+    }
+
+    let loadTimer = null;
+    function startLoading() {
+      clearInterval(loadTimer);
+      let pct = 0;
+      const fill = document.getElementById('progressFill');
+      const label = document.getElementById('percentText');
+      fill.style.width = '0%';
+      label.textContent = '0%';
+
+      loadTimer = setInterval(() => {
+        pct += Math.floor(Math.random() * 9) + 5;
+        if (pct >= 100) {
+          pct = 100;
+          fill.style.width = '100%';
+          label.textContent = '100%';
+          clearInterval(loadTimer);
+          setTimeout(() => goToScreen(2), 550);
+        } else {
+          fill.style.width = pct + '%';
+          label.textContent = pct + '%';
+        }
+      }, 140);
+    }
+
+    function goToScreen(num) {
+      document.querySelectorAll('.screen').forEach((el, idx) => {
+        el.classList.toggle('active', idx + 1 === num);
+      });
+      document.querySelectorAll('#stepDots .dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx + 1 === num);
+      });
+      const frame = document.getElementById('phoneFrame');
+      if (num === 6) {
+        frame.classList.add('finale-mode');
+        startFireworks();
+      } else {
+        frame.classList.remove('finale-mode');
+        stopFireworks();
+      }
+    }
+
+    function openLetter() {
+      document.getElementById('envelopeBox').style.display = 'none';
+      document.getElementById('letterPaper').classList.add('open');
+    }
+
+    function popBalloon(btn) {
+      btn.classList.add('popped');
+    }
+
+    const touchPad = document.getElementById('heartTouchPad');
+    const padHint = document.getElementById('padHint');
+    const heartSymbols = ['❤️', '🩷', '💙'];
+    let lastMoveSpawn = 0;
+
+    function spawnHeartAt(clientX, clientY) {
+      const rect = touchPad.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
+
+      padHint.classList.add('faded');
+
+      const heart = document.createElement('span');
+      heart.className = 'spawned-heart';
+      heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = x + 'px';
+      heart.style.top = y + 'px';
+      heart.style.fontSize = (22 + Math.random() * 14) + 'px';
+      heart.style.setProperty('--drift-x', ((Math.random() - 0.5) * 50) + 'px');
+
+      touchPad.appendChild(heart);
+      setTimeout(() => heart.remove(), 1600);
+    }
+
+    touchPad.addEventListener('pointerdown', (e) => {
+      spawnHeartAt(e.clientX, e.clientY);
+    });
+
+    touchPad.addEventListener('pointermove', (e) => {
+      if (e.buttons === 0 && e.pointerType === 'mouse') return;
+      const now = Date.now();
+      if (now - lastMoveSpawn > 110) {
+        lastMoveSpawn = now;
+        spawnHeartAt(e.clientX, e.clientY);
+      }
+    });
+
+    touchPad.addEventListener('touchmove', (e) => {
+      const now = Date.now();
+      if (now - lastMoveSpawn > 110 && e.touches.length > 0) {
+        lastMoveSpawn = now;
+        spawnHeartAt(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    let fwId = null;
+    let sparks = [];
+
+    function startFireworks() {
+      const canvas = document.getElementById('fireworksCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      sparks = [];
+
+      function burst() {
+        const cx = 60 + Math.random() * (canvas.width - 120);
+        const cy = 60 + Math.random() * (canvas.height * 0.55);
+        const colors = ['#bae6fd', '#60a5fa', '#e0f2fe', '#ffffff', '#38bdf8'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 30; i++) {
+          const angle = (Math.PI * 2 * i) / 30;
+          const speed = 1.5 + Math.random() * 2.8;
+          sparks.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color
+          });
+        }
+      }
+
+      burst();
+      const burstInterval = setInterval(burst, 950);
+
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.04;
+          p.alpha -= 0.016;
+          if (p.alpha <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        fwId = requestAnimationFrame(tick);
+      }
+      tick();
+
+      canvas.dataset.intervalId = burstInterval;
+    }
+
+    function stopFireworks() {
+      const canvas = document.getElementById('fireworksCanvas');
+      if (canvas && canvas.dataset.intervalId) {
+        clearInterval(Number(canvas.dataset.intervalId));
+      }
+      cancelAnimationFrame(fwId);
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function replayAll() {
+      document.getElementById('envelopeBox').style.display = 'flex';
+      document.getElementById('letterPaper').classList.remove('open');
+      document.querySelectorAll('.balloon-btn').forEach(b => b.classList.remove('popped'));
+      padHint.classList.remove('faded');
+      goToScreen(1);
+      startLoading();
+    }
+
+    startLoading();
+  </script>
+</body>
+</html>
